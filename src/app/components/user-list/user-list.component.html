@@ -1,0 +1,91 @@
+<div class="user-list-container">
+    <!-- Search Bar -->
+    @if (!isLoading() && !error() && users().length > 0) {
+    <div class="search-wrapper">
+        <div class="search-bar">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input type="text" class="search-input" placeholder="Search by name, company, email, or location..."
+                [ngModel]="searchQuery()" (ngModelChange)="onSearchChange($event)" id="user-search" />
+            @if (searchQuery()) {
+            <button class="clear-btn" (click)="onSearchChange('')" aria-label="Clear search">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+            }
+        </div>
+        <div class="results-count">
+            Showing {{ filteredUsers().length }} of {{ users().length }} users
+        </div>
+    </div>
+    }
+
+    <!-- Loading State -->
+    @if (isLoading()) {
+    <div class="loading-state">
+        <div class="skeleton-grid">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+            <div class="skeleton-card">
+                <div class="skeleton-avatar"></div>
+                <div class="skeleton-name"></div>
+                <div class="skeleton-company"></div>
+                <div class="skeleton-divider"></div>
+                <div class="skeleton-info"></div>
+                <div class="skeleton-info short"></div>
+                <div class="skeleton-info"></div>
+            </div>
+            }
+        </div>
+    </div>
+    }
+
+    <!-- Error State -->
+    @if (error()) {
+    <div class="error-state">
+        <div class="error-card">
+            <div class="error-icon-wrapper">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+            </div>
+            <h3 class="error-title">Something went wrong</h3>
+            <p class="error-message">{{ error() }}</p>
+            <button class="retry-btn" (click)="retry()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 4 23 10 17 10" />
+                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10" />
+                </svg>
+                Try Again
+            </button>
+        </div>
+    </div>
+    }
+
+    <!-- User Grid -->
+    @if (!isLoading() && !error()) {
+    @if (filteredUsers().length > 0) {
+    <div class="user-grid">
+        @for (user of filteredUsers(); track user.id; let i = $index) {
+        <app-user-card [user]="user" [style.animation-delay]="(i * 0.08) + 's'" />
+        }
+    </div>
+    } @else {
+    <div class="empty-state">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 00-3-3.87" />
+            <path d="M16 3.13a4 4 0 010 7.75" />
+        </svg>
+        <h3>No users found</h3>
+        <p>Try adjusting your search query</p>
+    </div>
+    }
+    }
+</div>

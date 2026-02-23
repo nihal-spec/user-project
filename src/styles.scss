@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+// ─── CSS Variables ────────────────────────
+:root {
+    --bg-primary: #0a0b14;
+    --bg-secondary: #12131f;
+    --text-primary: #f0f0f5;
+    --text-secondary: #b0b3c6;
+    --text-muted: #6b6f85;
+    --accent-primary: #6c5ce7;
+    --accent-secondary: #00ced1;
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+}
+
+// ─── Reset & Base ─────────────────────────
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+// ─── Scrollbar ────────────────────────────
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.18);
+    }
+}
+
+// ─── Selection ────────────────────────────
+::selection {
+    background: rgba(108, 92, 231, 0.35);
+    color: #fff;
+}
